@@ -141,6 +141,13 @@ The parser crate ([`claude-code-transcripts`](https://crates.io/crates/claude-co
 
 ## Development
 
+Install Rust (with `cargo` on PATH), Node.js and npm first. With `npm` on PATH, `build.rs` runs `npm ci` and `npm run build` for the embedded viewer itself, inside cargo's `OUT_DIR`. Without `npm` on PATH, or with `SKIP_WEB_BUILD` set, it copies a prebuilt `crates/claude-code-transcripts-ingest/web/dist` instead and stops when that is missing. `web/dist` is gitignored, so in that case a fresh checkout needs it built first, from the repository root:
+
+```bash
+npm --prefix crates/claude-code-transcripts-ingest/web ci
+npm --prefix crates/claude-code-transcripts-ingest/web run build
+```
+
 - `cargo build` — build workspace
 - `cargo test` — unit + integration tests
 - `cargo clippy --all-targets --all-features`
