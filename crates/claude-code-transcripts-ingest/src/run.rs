@@ -93,11 +93,7 @@ pub fn run_ingest(cli: IngestArgs) -> Result<RunSummary, String> {
         cli.input_dir.display()
     );
 
-    // Readers of the output may run a DuckDB older than the bundled engine,
-    // so the file is created in a storage format DuckDB 1.5 can open.
-    let mut config = Config::default()
-        .with("storage_compatibility_version", "v1.5.0")
-        .map_err(|e| format!("config: {e}"))?;
+    let mut config = Config::default();
     if let Ok(limit) = std::env::var("CCT_DUCKDB_MEMORY_LIMIT") {
         config = config
             .with("memory_limit", &limit)

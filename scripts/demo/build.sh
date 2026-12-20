@@ -46,11 +46,7 @@ echo "src:      $SRC_DB"
 echo "dest:     $DEST_DB"
 echo "sessions: $(grep -cv '^[[:space:]]*\(#\|$\)' "$SESSIONS_FILE")"
 
-duckdb <<SQL
--- 1.5 storage format, so cct's bundled DuckDB can open the demo DB whatever
--- version the duckdb CLI is.
-ATTACH '$DEST_DB' AS demo (STORAGE_VERSION 'v1.5.0');
-USE demo;
+duckdb "$DEST_DB" <<SQL
 ATTACH '$SRC_DB' AS src (READ_ONLY);
 
 -- ── chosen sessions + files ──────────────────────────────────────────────
